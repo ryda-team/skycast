@@ -1,4 +1,4 @@
-<img src="src/images/logo.png" alt="Skycast Logo" width="120" />
+<img src="src/skycast/resources/images/logo/logo.png" alt="Skycast Logo" width="120" />
 
 # Skycast
 
