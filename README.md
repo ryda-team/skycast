@@ -1,4 +1,4 @@
-<img src="skycast/images/logo_icon.ico" alt="Skycast Logo" width="120" />
+<img src="src/images/logo.png" alt="Skycast Logo" width="120" />
 
 # Skycast
 
@@ -6,10 +6,10 @@
 
 Check the weather anywhere in the world using geographic coordinates.
 
-[![Python](https://img.shields.io/badge/Python-3.13%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/downloads/)
+[![Python](https://img.shields.io/badge/Python-3.15%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/downloads/)
 [![License](https://img.shields.io/badge/License-GPL%20v3-blue?style=for-the-badge)](LICENSE)
 [![Weather API](https://img.shields.io/badge/API-Open--Meteo-orange?style=for-the-badge)](https://open-meteo.com/)
-[![Telegram](https://img.shields.io/badge/Telegram-Channel-26A5E4?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/psevdocoders)
+
 
 [Features](#features) •
 [Installation](#installation) •
@@ -61,16 +61,17 @@ uv sync
 
 ## Running
 
-Run Skycast from the `src` directory so its relative settings, translations,
-and image paths resolve correctly:
+Run the packaged console entry point:
 
 ```bash
-cd src
-uv run python UI_thread.py
+uv run skycast
 ```
 
-You can also activate the virtual environment created by `uv` and run the
-same entry point directly.
+You can also run the package module directly:
+
+```bash
+uv run python -m skycast
+```
 
 ## Usage
 
@@ -93,19 +94,20 @@ The settings panel can switch the language and theme.
 ```text
 skycast/
 ├── src/
-│   ├── UI_thread.py       # PyQt5 application and entry point
-│   ├── util.py            # Open-Meteo requests and caching
-│   ├── weather_class.py   # Reusable UI widgets
-│   ├── images/            # Application and weather artwork
-│   ├── settings/          # Theme color settings
-│   └── languages/         # English and Russian translations
+│   └── skycast/
+│       ├── __init__.py    # Package exports
+│       ├── __main__.py    # python -m skycast entry point
+│       ├── app.py         # PyQt5 application
+│       ├── api.py         # Open-Meteo requests and caching
+│       ├── widgets.py     # Reusable UI widgets
+│       └── resources/     # Images, languages, and settings
 ├── pyproject.toml         # Project metadata and dependencies
 ├── uv.lock                # Locked dependency versions
+├── tests/                 # Pytest coverage for request and UI helpers
 └── README.md
 ```
 
-The application reads settings, translations, and images from paths relative
-to the `src` directory.
+The application resolves packaged resources relative to the `skycast` package.
 
 ## Weather data
 
@@ -122,7 +124,8 @@ purpose.
 
 ## Development
 
-The development dependencies include `pytest` and `ruff`. Install them with:
+The development dependencies include `pytest`, `ruff`, and `deptry`. Install
+them with:
 
 ```bash
 uv sync --dev
@@ -131,8 +134,9 @@ uv sync --dev
 Run the available checks:
 
 ```bash
-uv run ruff check src
+uv run ruff check src tests
 uv run pytest
+uv run deptry . --no-ansi
 ```
 
 ## License

@@ -1,52 +1,49 @@
 [project]
 name = "skycast"
 version = "1.0.0"
-description = "Add your description here"
+description = "Desktop weather application powered by Open-Meteo"
 readme = "README.md"
 
 requires-python = ">=3.15"
 dependencies = [
-    "attrs==25.3.0",
-    "cattrs==25.1.0",
-    "certifi==2025.4.26",
-    "charset-normalizer==3.4.2",
-    "click==8.2.1",
-    "colorama==0.4.6",
-    "decorator==5.2.1",
-    "flatbuffers==25.2.10",
-    "future==1.0.0",
     "geocoder==1.38.1",
-    "h11==0.16.0",
-    "idna==3.10",
-    "jh2==5.0.9",
-    "niquests==3.14.1",
     "openmeteo-requests==1.5.0",
-    "openmeteo-sdk==1.20.0",
-    "platformdirs==4.3.8",
     "pyqt5==5.15.11",
     "pyqt5-qt5==5.15.2",
     "pyqt5-sip==12.17.0",
-    "qh3==1.5.2",
-    "ratelim==0.1.6",
-    "requests==2.32.3",
     "requests-cache==1.2.1",
     "retry-requests==2.0.0",
-    "six==1.17.0",
-    "typing-extensions==4.14.0",
-    "url-normalize==2.2.1",
-    "urllib3==2.4.0",
-    "urllib3-future==2.12.922",
-    "wassima==1.2.2",
 ]
 
 [project.scripts]
-forecast = "forecast:main"
+skycast = "skycast.__main__:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
 
 [tool.uv]
-package = false
+package = true
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/skycast"]
 
 [dependency-groups]
 dev = [
+    "deptry>=0.25.1",
     "pytest>=9.2.0 ",
     "ruff>=0.17.8",
 ]
+
+[tool.deptry]
+known_first_party = ["skycast"]
+
+[tool.ruff]
+target-version = "py315"
+
+[tool.ruff.format]
+line-ending = "lf"
+
+[tool.ruff.lint]
+select = ["B", "E", "F", "I", "PLC", "RUF", "SIM"]
+ignore = ["RUF001"]
